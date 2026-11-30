@@ -49,6 +49,7 @@ export function FormularioValidado({
 function Campo({
   como: Etiqueta = 'input',
   tipoDocumentoElegido,
+  tipoNombre,
   mensajeObligatorio,
   name: nombreCampo,
   value: valor,
@@ -64,7 +65,7 @@ function Campo({
   const [tocado, fijarTocado] = useState(false);
   const [avisoCampo, fijarAvisoCampo] = useState('');
   const { errorServidor, ocupado } = useContext(ContextoFormulario);
-  const regla = reglaCampo(nombreCampo, { ...props, tipoDocumentoElegido, mensajeObligatorio });
+  const regla = reglaCampo(nombreCampo, { ...props, tipoDocumentoElegido, tipoNombre, mensajeObligatorio });
   const omitir =
     ocupado ||
     props.disabled ||
@@ -176,7 +177,9 @@ function Campo({
         onPaste={alPegar}
         onBlur={(evento) => {
           fijarTocado(true);
-          if (!omitir && ['nombres', 'apellidos', 'nombre_razon_social'].includes(nombreCampo)) {
+          // Al salir se limpia el aviso temporal
+          fijarAvisoCampo('');
+          if (!omitir && (tipoNombre || ['nombres', 'apellidos', 'nombre_razon_social'].includes(nombreCampo))) {
             const normalizado = normalizarNombre(evento.target.value);
             if (normalizado !== evento.target.value) {
               evento.target.value = normalizado;

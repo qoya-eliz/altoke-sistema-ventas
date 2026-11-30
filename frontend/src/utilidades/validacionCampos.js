@@ -4,6 +4,11 @@ import {
   LIMITES,
   reglaDocumento,
   errorNombreCliente,
+  errorNombreProducto,
+  errorNombreCategoria,
+  PATRON_NOMBRE_PRODUCTO,
+  PATRON_NOMBRE_CATEGORIA,
+  PATRON_BUSQUEDA,
   ETIQUETAS_CAMPOS,
   MENSAJES,
   REGLAS_CONTRASENA,
@@ -47,7 +52,10 @@ function mensajeDocumento(nombreCampo) {
   return reglaDocumento(nombreCampo)?.mensaje || MENSAJES.tipoDocumentoInvalido;
 }
 
-export const requisitosContrasena = REGLAS_CONTRASENA.map(({ etiqueta, prueba }) => [etiqueta, prueba]);
+// La regla de 72 bytes no se lista; su error sí aparece si se excede.
+export const requisitosContrasena = REGLAS_CONTRASENA
+  .filter(({ etiqueta }) => !etiqueta.startsWith('Máximo'))
+  .map(({ etiqueta, prueba }) => [etiqueta, prueba]);
 
 export function reglaCampo(nombreCampo = '', props = {}) {
   const etiqueta = ETIQUETAS_CAMPOS[nombreCampo] || 'Este campo';
@@ -76,6 +84,17 @@ export function reglaCampo(nombreCampo = '', props = {}) {
   }
   if (['nombres', 'apellidos'].includes(nombreCampo)) {
     return { ...base, clase: 'nombre_persona', max: LIMITES[nombreCampo] };
+  }
+  // Producto y categoría comparten el campo "nombre"; se distinguen con tipoNombre.
+  if (nombreCampo === 'nombre' && props.tipoNombre === 'producto') {
+    return { ...base, clase: 'nombre_producto', etiqueta: 'El nombre del producto', max: LIMITES.nombre_producto };
+  }
+  if (nombreCampo === 'nombre' && props.tipoNombre === 'categoria') {
+    return { ...base, clase: 'nombre_categoria', etiqueta: 'El nombre de la categoría', max: LIMITES.nombre_categoria };
+  }
+  // Buscadores con texto restringido (Clientes e Historial de ventas).
+  if (nombreCampo === 'busqueda' && props.tipoNombre === 'busqueda') {
+    return { ...base, clase: 'busqueda_segura', etiqueta: 'La búsqueda', max: LIMITES.busqueda };
   }
   if (nombreCampo === 'contrasena' && props.autoComplete === 'new-password') {
     return { ...base, clase: 'contrasena' };
@@ -123,6 +142,17 @@ export function errorEntrada(valor, regla) {
     return MENSAJES.nombrePersona(regla.etiqueta);
   }
 
+  if (regla.clase === 'nombre_producto' && valor !== '' && !PATRON_NOMBRE_PRODUCTO.test(valor)) {
+    return MENSAJES.nombreProductoCaracteres;
+  }
+  if (regla.clase === 'nombre_categoria' && valor !== '' && !PATRON_NOMBRE_CATEGORIA.test(valor)) {
+    return MENSAJES.nombreCategoriaCaracteres;
+  }
+
+  if (regla.clase === 'busqueda_segura' && valor !== '' && !PATRON_BUSQUEDA.test(valor)) {
+    return MENSAJES.busquedaCaracteres;
+  }
+
   if (regla.clase === 'codigo_barras' && (!/^\d*$/.test(valor) || valor.length > regla.max)) {
     return MENSAJES.codigoBarrasDigitos;
   }
@@ -148,7 +178,7 @@ export function errorEntrada(valor, regla) {
     if (!/^\d*(?:\.\d{0,2})?$/.test(valor)) return MENSAJES.importeDecimales(regla.etiqueta);
     if (Number(valor) > regla.max) return MENSAJES.fueraDeRango(regla.etiqueta);
   }
-  if (['texto', 'nombre_persona'].includes(regla.clase) && regla.max && valor.length > regla.max) {
+  if (['texto', 'nombre_persona', 'nombre_producto', 'nombre_categoria', 'busqueda_segura'].includes(regla.clase) && regla.max && valor.length > regla.max) {
     return MENSAJES.longitudMaxima(regla.etiqueta, regla.max);
   }
   if (
@@ -180,6 +210,8 @@ export function errorValor(valor, regla, obligatorio = false) {
   if (regla.clase === 'nombre_persona' && !/\p{L}/u.test(texto)) {
     return MENSAJES.nombrePersona(regla.etiqueta);
   }
+  if (regla.clase === 'nombre_producto') return errorNombreProducto(texto);
+  if (regla.clase === 'nombre_categoria') return errorNombreCategoria(texto);
   if (regla.clase === 'nombre_cliente') return errorNombreCliente(regla.regla, texto);
   if (regla.clase === 'codigo_barras') return errorEan13(texto);
   if (regla.clase === 'documento' && texto.length < regla.min) {

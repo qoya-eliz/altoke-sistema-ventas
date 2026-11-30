@@ -43,6 +43,34 @@ function nombreCliente(valor, tipoDocumentoElegido) {
   return textoLimpio;
 }
 
+// Nombre de categoría: recorta, une espacios y valida caracteres.
+function nombreCategoria(valor) {
+  const textoLimpio = texto(valor, 'El nombre de la categoría', LIMITES.nombre_categoria, 'nombre')
+    .normalize('NFC')
+    .replace(/ {2,}/g, ' ');
+  const error = catalogo.errorNombreCategoria(textoLimpio);
+  if (error) throw fallo(error, 400, 'nombre');
+  return textoLimpio;
+}
+
+// Término de búsqueda: texto permitido y hasta 150 caracteres.
+function busquedaValida(valor) {
+  if (valor === undefined || valor === null || valor === '') return '';
+  if (typeof valor !== 'string') throw fallo(MENSAJES.busquedaCaracteres, 400, 'busqueda');
+  const termino = valor.trim();
+  if (termino.length > LIMITES.busqueda) {
+    throw fallo(MENSAJES.longitudMaxima('La búsqueda', LIMITES.busqueda), 400, 'busqueda');
+  }
+  const error = catalogo.errorBusqueda(termino);
+  if (error) throw fallo(error, 400, 'busqueda');
+  return termino;
+}
+
+// Escapa % _ y \ para que el LIKE busque texto literal.
+function escaparLike(valor) {
+  return String(valor).replace(/[\\%_]/g, '\\$&');
+}
+
 // Descripción opcional: se recorta antes de medir (igual en productos y categorías).
 function descripcionOpcional(valor) {
   if (valor == null) return '';
@@ -136,6 +164,6 @@ function validarFechas(filtros = {}) {
 }
 
 module.exports = {
-  digitoVerificadorRuc, errorRuc, fallo, reglaDocumentoObligatoria, texto, nombrePersona, nombreCliente, descripcionOpcional,
+  digitoVerificadorRuc, errorRuc, fallo, reglaDocumentoObligatoria, texto, nombrePersona, nombreCliente, nombreCategoria, busquedaValida, escaparLike, descripcionOpcional,
   entero, importeValido, activo, contrasenaValida, codigoBarras, numeroDocumentoValido, validarFechas,
 };

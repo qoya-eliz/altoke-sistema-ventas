@@ -21,12 +21,7 @@ function validarFiltrosVenta(filtros) {
     if (validados[clave]) validados[clave] = v.entero(validados[clave], etiqueta, 1, clave);
   }
   if (validados.busqueda !== undefined && validados.busqueda !== '') {
-    if (typeof validados.busqueda !== 'string') {
-      throw v.fallo(MENSAJES.longitudMaxima('La búsqueda', LIMITES.busqueda), 400, 'busqueda');
-    }
-    if (validados.busqueda.trim().length > LIMITES.busqueda) {
-      throw v.fallo(MENSAJES.longitudMaxima('La búsqueda', LIMITES.busqueda), 400, 'busqueda');
-    }
+    validados.busqueda = v.busquedaValida(validados.busqueda);
   }
   return validados;
 }

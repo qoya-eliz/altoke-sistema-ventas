@@ -11,7 +11,8 @@ class ServicioClientes {
   }
 
   async listarClientes(filtros, esCajero = false) {
-    return repositorioClientes.listar({ ...filtros, soloActivos: esCajero });
+    const busqueda = v.busquedaValida(filtros?.busqueda);
+    return repositorioClientes.listar({ ...filtros, busqueda, soloActivos: esCajero });
   }
 
   async obtenerCliente(id, esCajero = false) {

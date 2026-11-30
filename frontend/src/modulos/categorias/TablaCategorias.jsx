@@ -9,7 +9,6 @@ export default function TablaCategorias({ categoriasPagina, abrirEdicion, alSoli
           <tr style={{ color: '#45131a' }}>
             <th>NOMBRE DE LA CATEGORÍA</th>
             <th>DESCRIPCIÓN</th>
-            <th className="text-center">PRODUCTOS ASOCIADOS</th>
             <th>ESTADO</th>
             <th className="text-center">ACCIONES</th>
           </tr>
@@ -20,11 +19,6 @@ export default function TablaCategorias({ categoriasPagina, abrirEdicion, alSoli
               <td className="fw-bold text-dark">{c.nombre}</td>
               <td className="text-muted small" style={{ maxWidth: '350px' }}>
                 {c.descripcion || 'Sin descripción'}
-              </td>
-              <td className="text-center">
-                <span className="badge bg-secondary">
-                  {c.productos_asociados || 0} productos
-                </span>
               </td>
               <td>
                 <span className={`pastilla-estado ${c.estado ? 'activo' : 'inactivo'}`}>
@@ -41,7 +35,7 @@ export default function TablaCategorias({ categoriasPagina, abrirEdicion, alSoli
                 </button>
                 <button
                   className="btn btn-sm btn-outline-danger py-0 px-2 ms-1"
-                  onClick={() => alSolicitarEliminacion({ id: c.id_categoria, nombre: `la categoría ${c.nombre}`, productos: c.productos_asociados || 0 })}
+                  onClick={() => alSolicitarEliminacion({ id: c.id_categoria, nombre: `la categoría ${c.nombre}` })}
                   title="Eliminar categoría definitivamente"
                   aria-label={`Eliminar categoría ${c.nombre}`}
                 >

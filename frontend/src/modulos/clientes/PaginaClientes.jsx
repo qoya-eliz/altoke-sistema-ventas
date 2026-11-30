@@ -125,6 +125,7 @@ export default function PaginaClientes() {
                 </span>
                 <EntradaValidada
                   name="busqueda"
+                  tipoNombre="busqueda"
                   type="text"
                   className="form-control"
                   placeholder="Buscar por documento (DNI/RUC/CE) o nombre..."

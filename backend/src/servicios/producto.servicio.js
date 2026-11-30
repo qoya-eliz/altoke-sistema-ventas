@@ -46,7 +46,7 @@ class ServicioProductos {
     if (anterior && anterior.tieneVentas) {
       throw v.fallo(MENSAJES.nombreConVentas, 400, 'nombre');
     }
-    const nombre = v.texto(valor, 'El nombre del producto', 150, 'nombre').replace(/ {2,}/g, ' ');
+    const nombre = v.texto(valor, 'El nombre del producto', 150, 'nombre').normalize('NFC').replace(/ {2,}/g, ' ');
     const error = errorNombreProducto(nombre);
     if (error) throw v.fallo(error, 400, 'nombre');
     if (await repositorioProductos.buscarPorNombre(nombre, anterior?.id_producto)) {

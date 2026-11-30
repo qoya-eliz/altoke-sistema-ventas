@@ -159,6 +159,7 @@ export default function PaginaHistorialVentas() {
                 type="text"
                 className="form-control"
                 name="busqueda"
+                tipoNombre="busqueda"
                 placeholder="Buscar por N° de comprobante..."
                 value={filtros.busqueda}
                 onChange={cambiarFiltro}

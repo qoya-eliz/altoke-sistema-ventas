@@ -83,7 +83,12 @@ export const MENSAJES = Object.freeze({
   codigoInternoAutomatico: 'El código interno se genera automáticamente y no puede enviarse.',
   productoInactivo: 'Producto inactivo.',
   nombreConVentas: 'No se puede cambiar el nombre de un producto con ventas registradas',
-  nombreProductoCaracteres: "El nombre del producto solo admite letras, números, espacios y los signos . , ( ) / & % + ° ' -",
+  nombreProductoCaracteres:
+    'El nombre del producto solo admite letras, números, espacios, guion (-) y punto (.), y debe contener al menos una letra.',
+  nombreCategoriaCaracteres:
+    'El nombre de la categoría solo admite letras, números y espacios, y debe contener al menos una letra.',
+  busquedaCaracteres:
+    "La búsqueda solo admite letras, números, espacios y los signos . - ' ’ & , ( ).",
   nombreProductoRepetido: 'Ya existe otro producto con este nombre.',
   codigoProductoFijo: 'El código del producto no se puede modificar.',
   minimoSobreStock: (minimo, stock) => `El stock mínimo (${minimo}) no puede ser mayor que el stock actual (${stock})`,
@@ -102,7 +107,7 @@ export const MENSAJES = Object.freeze({
   },
   letrasNombrePersona: (etiqueta) => `${etiqueta} debe contener letras.`,
   razonSocial: (etiqueta) =>
-    `${etiqueta} solo ${concordancia(etiqueta).adm} letras, números, espacios y los signos & . , - ' ( ) /.`,
+    `${etiqueta} solo ${concordancia(etiqueta).adm} letras, números, espacios y los signos . - ' ’ & , ( ).`,
   requiereLetra: (etiqueta) => `${etiqueta} debe contener al menos una letra.`,
 });
 
@@ -128,11 +133,27 @@ export function errorStockMinimo(minimo, stock) {
   return Number(minimo) > Number(stock) ? MENSAJES.minimoSobreStock(Number(minimo), Number(stock)) : '';
 }
 
-const NOMBRE_PRODUCTO = /^[\p{L}\p{M}\p{N} .,()/&%+°'’-]+$/u;
+// Solo letras, números, espacios, guion y punto.
+export const PATRON_NOMBRE_PRODUCTO = /^[\p{L}\p{M}\p{N} .-]+$/u;
+// Solo letras, números y espacios.
+export const PATRON_NOMBRE_CATEGORIA = /^[\p{L}\p{M}\p{N} ]+$/u;
 
-// Mensaje si el nombre del producto tiene caracteres no permitidos, o ''.
+// Mensaje si el nombre del producto no cumple, o ''.
 export function errorNombreProducto(valor) {
-  return NOMBRE_PRODUCTO.test(valor) && /\p{L}/u.test(valor) ? '' : MENSAJES.nombreProductoCaracteres;
+  return PATRON_NOMBRE_PRODUCTO.test(valor) && /\p{L}/u.test(valor) ? '' : MENSAJES.nombreProductoCaracteres;
+}
+
+// Mensaje si el nombre de la categoría no cumple, o ''.
+export function errorNombreCategoria(valor) {
+  return PATRON_NOMBRE_CATEGORIA.test(valor) && /\p{L}/u.test(valor) ? '' : MENSAJES.nombreCategoriaCaracteres;
+}
+
+// Texto de búsqueda: letras, números, espacios y . - ' ’ & , ( ).
+export const PATRON_BUSQUEDA = /^[\p{L}\p{M}\p{N} .\-'’&,()]+$/u;
+
+// Mensaje si el término de búsqueda tiene caracteres no permitidos, o ''.
+export function errorBusqueda(valor) {
+  return valor === '' || PATRON_BUSQUEDA.test(valor) ? '' : MENSAJES.busquedaCaracteres;
 }
 
 export function longitudBytes(valor) {
@@ -185,7 +206,7 @@ export const REGLAS_DOCUMENTO = Object.freeze({
     tipo: 'RUC', min: 11, max: 11, patron: /^\d*$/, mensaje: MENSAJES.rucDigitos,
     ejemploDocumento: '20123456786',
     etiquetaNombre: 'Razón social', etiquetaCampoNombre: 'La razón social',
-    tipoNombre: 'empresa', maximoNombre: 150, patronNombre: /^[\p{L}\p{N} &.,\-'\u2019()/]+$/u,
+    tipoNombre: 'empresa', maximoNombre: 150, patronNombre: /^[\p{L}\p{M}\p{N} &.,\-'\u2019()]+$/u,
     marcadorNombre: 'Ej. Comercial Andina S.A.C.',
   }),
 });

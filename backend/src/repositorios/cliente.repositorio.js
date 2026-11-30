@@ -1,4 +1,5 @@
 const bd = require('../configuracion/baseDatos.js');
+const { escaparLike } = require('../utilidades/validaciones.js');
 const repositorioRegistrosEliminados = require('./registroEliminado.repositorio.js');
 const { DOCUMENTO_GENERICO } = require('../utilidades/comunes/catalogo-validaciones.js');
 
@@ -35,8 +36,9 @@ class RepositorioClientes {
     }
 
     if (busqueda) {
-      sql += ' AND (c.numero_documento LIKE ? OR c.nombre_razon_social LIKE ?)';
-      const termino = `%${busqueda}%`;
+      // El ESCAPE hace que % y _ se busquen como texto
+      sql += ` AND (c.numero_documento LIKE ? ESCAPE '\\\\' OR c.nombre_razon_social LIKE ? ESCAPE '\\\\')`;
+      const termino = `%${escaparLike(busqueda)}%`;
       parametros.push(termino, termino);
     }
 

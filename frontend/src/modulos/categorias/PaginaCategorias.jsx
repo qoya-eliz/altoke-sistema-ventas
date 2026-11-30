@@ -197,12 +197,12 @@ export default function PaginaCategorias() {
         </div>
       </div>
 
-      {/* Tabla Familia de Productos */}
+      {/* Listado general de categorías */}
       <div className="tarjeta-contenido">
         <div className="d-flex justify-content-between align-items-center mb-3">
           <h6 className="fw-bold m-0" style={{ color: '#45131a' }}>
             <i className="bi bi-collection-fill me-2"></i>
-            Familia de productos
+            Listado general de categorías
           </h6>
           <button
             className="btn boton-granate btn-sm d-flex align-items-center gap-1"
@@ -234,6 +234,8 @@ export default function PaginaCategorias() {
               abrirEdicion={abrirEdicion}
               alSolicitarEliminacion={eliminacion.solicitarEliminacion}
             />
+
+            <p className="small text-muted mt-3 mb-0">Total: {categorias.length} registros</p>
 
             {/* Paginación */}
             {totalPaginas > 1 && (

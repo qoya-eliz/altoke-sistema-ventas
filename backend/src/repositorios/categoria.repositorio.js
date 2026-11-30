@@ -4,10 +4,8 @@ const repositorioRegistrosEliminados = require('./registroEliminado.repositorio.
 class RepositorioCategorias {
   async listar({ busqueda = '', estado = '', soloActivos = false }) {
     let sql = `
-      SELECT c.id_categoria, c.nombre, c.descripcion, c.estado,
-             COUNT(p.id_producto) AS productos_asociados
+      SELECT c.id_categoria, c.nombre, c.descripcion, c.estado
       FROM categorias c
-      LEFT JOIN productos p ON c.id_categoria = p.id_categoria
       WHERE 1=1
     `;
     const parametros = [];
@@ -27,7 +25,7 @@ class RepositorioCategorias {
       parametros.push(termino, termino);
     }
 
-    sql += ' GROUP BY c.id_categoria ORDER BY c.id_categoria ASC';
+    sql += ' ORDER BY c.id_categoria ASC';
     return await bd.consultar(sql, parametros);
   }
 

@@ -28,7 +28,7 @@ export default function DialogoEliminacion({
         </p>
         {entidad === 'categoría' ? (
           <p className="altoke-confirmacion-descripcion">
-            <strong>También se eliminarán sus productos ({registroSeleccionado?.productos || 0}).</strong>{' '}
+            <strong>También se eliminarán todos sus productos.</strong>{' '}
             Esta acción no se puede deshacer. Si algún producto tiene ventas registradas, no se
             eliminará nada. Quedará registrada en la auditoría.
           </p>

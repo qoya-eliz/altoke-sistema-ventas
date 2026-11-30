@@ -1,5 +1,5 @@
 const repositorioCategorias = require('../repositorios/categoria.repositorio.js');
-const { texto, descripcionOpcional, activo, entero, fallo } = require('../utilidades/validaciones.js');
+const { nombreCategoria, descripcionOpcional, activo, entero, fallo } = require('../utilidades/validaciones.js');
 const { registrarDesactivacion } = require('../utilidades/auditoria.js');
 const repositorioRegistrosEliminados = require('../repositorios/registroEliminado.repositorio.js');
 
@@ -26,7 +26,7 @@ class ServicioCategorias {
 
   async crearCategoria(datos) {
     const { estado } = datos;
-    const nombre = texto(datos.nombre, 'El nombre de la categoría', 100, 'nombre');
+    const nombre = nombreCategoria(datos.nombre);
     const descripcion = descripcionOpcional(datos.descripcion);
 
     const existente = await repositorioCategorias.buscarPorNombre(nombre);
@@ -52,7 +52,7 @@ class ServicioCategorias {
     }
 
     const { estado } = datos;
-    const nombre = texto(datos.nombre, 'El nombre de la categoría', 100, 'nombre');
+    const nombre = nombreCategoria(datos.nombre);
     const descripcion = datos.descripcion === undefined ? undefined : descripcionOpcional(datos.descripcion);
 
     const existente = await repositorioCategorias.buscarPorNombre(nombre, id);

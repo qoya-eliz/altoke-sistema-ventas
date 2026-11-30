@@ -1,4 +1,5 @@
 const bd = require('../configuracion/baseDatos.js');
+const { escaparLike } = require('../utilidades/validaciones.js');
 
 class RepositorioVentas {
   // Obtener siguiente número correlativo de serie con bloqueo exclusivo FOR UPDATE
@@ -192,12 +193,12 @@ class RepositorioVentas {
 
     if (busqueda) {
       sql += ` AND (
-        CONCAT(v.serie_comprobante, '-', v.numero_comprobante) LIKE ? OR
-        v.numero_comprobante LIKE ? OR
-        c.nombre_razon_social LIKE ? OR
-        c.numero_documento LIKE ?
+        CONCAT(v.serie_comprobante, '-', v.numero_comprobante) LIKE ? ESCAPE '\\\\' OR
+        v.numero_comprobante LIKE ? ESCAPE '\\\\' OR
+        c.nombre_razon_social LIKE ? ESCAPE '\\\\' OR
+        c.numero_documento LIKE ? ESCAPE '\\\\'
       )`;
-      const term = `%${busqueda}%`;
+      const term = `%${escaparLike(busqueda)}%`;
       parametros.push(term, term, term, term);
     }
 

@@ -1,3 +1,4 @@
+import { campoServidor } from '../../utilidades/validacionCampos.js';
 import {
   EntradaValidada,
   AreaTextoValidada,
@@ -60,7 +61,7 @@ export default function FormularioCategoria({
                 Ingresa los datos para clasificar los productos del inventario.
               </p>
 
-              {errorModal && (
+              {errorModal && !campoServidor(errorModal) && (
                 <div className="alert alert-danger py-2 small d-flex align-items-center gap-2 mb-3">
                   <i className="bi bi-exclamation-octagon-fill flex-shrink-0"></i>
                   <div>{errorModal}</div>
@@ -73,6 +74,7 @@ export default function FormularioCategoria({
                 </label>
                 <EntradaValidada
                   name="nombre"
+                  tipoNombre="categoria"
                   maxLength={100}
                   type="text"
                   className="form-control form-control-sm"
@@ -166,7 +168,7 @@ export default function FormularioCategoria({
                 Editar los datos para clasificar los productos del inventario.
               </p>
 
-              {errorModal && (
+              {errorModal && !campoServidor(errorModal) && (
                 <div className="alert alert-danger py-2 small d-flex align-items-center gap-2 mb-3">
                   <i className="bi bi-exclamation-octagon-fill flex-shrink-0"></i>
                   <div>{errorModal}</div>
@@ -179,6 +181,7 @@ export default function FormularioCategoria({
                 </label>
                 <EntradaValidada
                   name="nombre"
+                  tipoNombre="categoria"
                   maxLength={100}
                   type="text"
                   className="form-control form-control-sm"
