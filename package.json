@@ -1,0 +1,18 @@
+{
+  "name": "altoke-pos-root",
+  "version": "1.1.0",
+  "description": "Sistema POS ALTOKE MINIMARKET S.A.C. - Proyecto Fullstack Integrado",
+  "scripts": {
+    "servidor:dev": "cd backend && npm run dev",
+    "interfaz:dev": "cd frontend && npm run dev",
+    "interfaz:compilar": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "altoke",
+    "minimarket",
+    "pos",
+    "fullstack"
+  ],
+  "author": "ALTOKE MINIMARKET S.A.C.",
+  "license": "ISC"
+}
